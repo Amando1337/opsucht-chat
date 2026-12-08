@@ -1,0 +1,321 @@
+{
+  "opsuchtchat": {
+    "settings": {
+      "enabled": {
+        "name": "Enabled"
+      },
+      "openHudEditor": {
+        "name": "HUD Editor",
+        "text": "Open HUD Editor"
+      },
+      "hudEditorKey": {
+        "name": "HUD Editor Key",
+        "description": "Opens the HUD editor in game. Default: no key."
+      },
+      "header": {
+        "appearance": {
+          "name": "Size & Appearance"
+        },
+        "tabs": {
+          "name": "Chat Tabs"
+        },
+        "misc": {
+          "name": "More"
+        }
+      },
+      "backgroundOpacity": {
+        "name": "Background Opacity",
+        "description": "Opacity of the message area in percent."
+      },
+      "messageSpacing": {
+        "name": "Message Spacing"
+      },
+      "maxMessages": {
+        "name": "Max. Messages per Tab"
+      },
+      "hideVanillaChat": {
+        "name": "Hide Normal Chat",
+        "description": "Messages only appear in the tab chat while it is active."
+      },
+      "ownChatInput": {
+        "name": "Own Chat Input",
+        "description": "T and / open the input line at the bottom of the tab chat instead of the normal chat."
+      },
+      "roundedCorners": {
+        "name": "Rounded Corners",
+        "description": "Rounds the corners of the chat, the tabs, the input line and the suggestion list."
+      },
+      "cornerRadius": {
+        "name": "Corner Radius",
+        "description": "How round the corners are, in pixels."
+      },
+      "showClock": {
+        "name": "Show Clock",
+        "description": "Shows the time on the right of the tab bar."
+      },
+      "tabs": {
+        "name": "Tabs",
+        "description": "Name, template, colour, filters and visibility of each tab."
+      },
+      "allowTabMoving": {
+        "name": "Move Tabs",
+        "description": "Allows moving tabs via the right-click menu."
+      },
+      "restHidesOtherTabs": {
+        "name": "Main Tab without Other Tabs",
+        "description": "Tabs with the template \"Rest\" only show messages that no other visible tab shows."
+      },
+      "showSystemMessages": {
+        "name": "Show System Messages",
+        "description": "Off: server messages \"OPSUCHT » …\" are hidden. Answers to your own commands (up to 3 seconds after) and tabs with the template \"OPSUCHT\" or \"Auction House\" still show them."
+      },
+      "showMoneyMessages": {
+        "name": "Show Money Messages",
+        "description": "On: server messages about your money (e.g. the result of /sell, payments received) always stay in the main tab, even with system messages off. Off: they are hidden."
+      },
+      "showFriendRequests": {
+        "name": "Show Friend Requests",
+        "description": "On: friend requests stay in the main tab (OPSUCHT), even if a friends tab shows them. Off: they are hidden in every tab."
+      },
+      "showTeleportRequests": {
+        "name": "Show TPA Requests",
+        "description": "On: teleport requests (/tpa, /tpahere) with their accept/deny buttons stay in the main tab (OPSUCHT), even with system messages off. Off: they are hidden."
+      },
+      "showRealNames": {
+        "name": "Show Real Names",
+        "description": "When you click a nicked player (~Name), the chat remembers the real name until you leave the server and shows it in gray behind the nick. Nothing is ever sent automatically."
+      },
+      "showAnnouncements": {
+        "name": "Show Team Announcements",
+        "description": "On: announcements of the team (e.g. \"x──x INFO x──x\" with restart notes) show in full in the OPSUCHT tab, even with system messages off. Off: they are hidden."
+      },
+      "showSkullMessages": {
+        "name": "Head Messages (/skull)",
+        "description": "On: the server's answer to your /skull shows in the OPSUCHT tab, even with system messages off. If the server sends nothing but a player head lands in your inventory, the chat shows \"You got the head of … ✔\". Off: head messages are hidden."
+      },
+      "itemPreview": {
+        "name": "Item Preview",
+        "description": "On: hovering a shown item in the chat (e.g. [Mini-Bohrer] after \"[item]\") shows it like in the inventory: icon, name, enchantments, signature, stats. Off: the normal behavior."
+      },
+      "passTasks": {
+        "name": "Report Pass Tasks",
+        "description": "When a pass task (bar at the top, e.g. \"Spawner abbauen - 3 verbleibend\") is done, \"Pass task done: …\" shows in the OPSUCHT tab. Only you see it."
+      },
+      "passTaskSound": {
+        "name": "Sound for a Finished Pass Task"
+      },
+      "passTaskSoundType": {
+        "name": "Pass Task Sound",
+        "description": "Which Minecraft sound plays when a pass task is done.",
+        "entries": {
+          "pling": "Pling",
+          "bell": "Bell",
+          "chime": "Chime",
+          "amethyst": "Amethyst",
+          "experience": "Experience",
+          "level_up": "Level Up",
+          "village_bell": "Village Bell",
+          "xylophone": "Xylophone"
+        }
+      },
+      "resetTabs": {
+        "name": "Reset Tabs",
+        "text": "Reset to Default"
+      },
+      "showTimestamps": {
+        "name": "Show Timestamps"
+      },
+      "hideEmptyArrowLines": {
+        "name": "Hide Empty » Lines",
+        "description": "OPSUCHT frames player messages with lines that only contain \"»\". These lines are not shown."
+      },
+      "unreadIndicator": {
+        "name": "Unread Indicator"
+      },
+      "onlyOnOpsucht": {
+        "name": "Only on OPSUCHT",
+        "description": "The tab chat is only active on opsucht.net (including subdomains)."
+      },
+      "advertReminder": {
+        "name": "Advert Reminder",
+        "description": "Reminds you in the MSG tab when you can advertise again. A click puts \"/werbung \" into the input line; it is only sent when you press Enter."
+      },
+      "advertReminderMinutes": {
+        "name": "Minutes until the Advert Reminder",
+        "description": "After joining OPSUCHT and after every \"/werbung\" the reminder comes after this time, then again and again until you advertise."
+      },
+      "advertReminderSound": {
+        "name": "Sound for the Advert Reminder"
+      },
+      "advertReminderSoundType": {
+        "name": "Advert Reminder Sound",
+        "description": "Which Minecraft sound the reminder plays.",
+        "entries": {
+          "pling": "Pling",
+          "bell": "Bell",
+          "chime": "Chime",
+          "amethyst": "Amethyst",
+          "experience": "Experience",
+          "level_up": "Level Up",
+          "village_bell": "Village Bell",
+          "xylophone": "Xylophone"
+        }
+      },
+      "advertReminderVolume": {
+        "name": "Advert Reminder Volume",
+        "description": "Volume of the reminder sound in percent. Only used when the sound is on."
+      },
+      "fadeOutSeconds": {
+        "name": "Fade Out after X Seconds",
+        "description": "While the chat is closed, hide messages after X seconds. 0 = always visible."
+      },
+      "warpNames": {
+        "name": "Warp Names",
+        "description": "Suggested after \"/warp \" in addition to the server's suggestions. Separate several names with commas."
+      },
+      "serverNames": {
+        "name": "Server Names",
+        "description": "Suggested after \"/navigator \" (e.g. \"/navigator Cb3\"). Separate several names with commas. Nothing is sent until you press Enter."
+      },
+      "debugLog": {
+        "name": "Troubleshooting Log",
+        "description": "For troubleshooting, writes the received chat messages and the command suggestions Minecraft provides to the Minecraft log."
+      },
+      "tab": {
+        "name": {
+          "name": "Name"
+        },
+        "template": {
+          "name": "Template"
+        },
+        "color": {
+          "name": "Colour"
+        },
+        "includeRegex": {
+          "name": "Include (Regex)",
+          "description": "Additional filter on the message text. Join several patterns with |."
+        },
+        "excludeRegex": {
+          "name": "Exclude (Regex)"
+        },
+        "sendPrefix": {
+          "name": "Send Prefix",
+          "description": "Put in front of a message sent from this tab (not in front of / commands), e.g. \"/cc \". {last} = last player of a private message, e.g. \"/msg {last} \"."
+        },
+        "visible": {
+          "name": "Show"
+        },
+        "unnamed": "Unnamed Tab",
+        "newEntry": "New Tab"
+      }
+    },
+    "template": {
+      "all": "All",
+      "rest": "Rest (Main Tab)",
+      "system": "OPSUCHT",
+      "msg": "MSG",
+      "friends": "Friends",
+      "clan": "Clan",
+      "auction": "Auction House",
+      "player": "Player Chat",
+      "custom": "Custom"
+    },
+    "chat": {
+      "clock": "%s"
+    },
+    "passTask": {
+      "done": "Pass task done: %s"
+    },
+    "skull": {
+      "got": "You got the head of %s",
+      "gotOwn": "You got your own head"
+    },
+    "teleport": {
+      "sent": "TPA sent to %s"
+    },
+    "advertReminder": {
+      "message": "You can advertise again!",
+      "click": "[Click here]",
+      "hover": "Puts \"/werbung \" into the input line"
+    },
+    "input": {
+      "placeholder": "Enter a message ...",
+      "namePlaceholder": "Player name message ...",
+      "replyTarget": "to %s",
+      "missingName": "Enter a player name and a message"
+    },
+    "editor": {
+      "title": "HUD Editor",
+      "subtitle": "Customise your HUD with ease!",
+      "section": {
+        "position": "Position",
+        "appearance": "Size & Appearance",
+        "tabs": "Chat Tabs",
+        "misc": "More Settings",
+        "advert": "Advert"
+      },
+      "positionX": "Chat Position X",
+      "positionY": "Chat Position Y",
+      "size": "Chat Size",
+      "opacity": "Opacity",
+      "spacing": "Message Spacing",
+      "width": "Chat Width",
+      "resizeHint": "Drag the edge or the corner of the chat.",
+      "height": "Chat Height",
+      "cornerTopLeft": "Top Left",
+      "cornerTopRight": "Top Right",
+      "cornerBottomLeft": "Bottom Left",
+      "cornerBottomRight": "Bottom Right",
+      "chatVisible": "Show / Hide Chat",
+      "fadeOut": "Fade Out Chat",
+      "fadeOutAfter": "Fade out after",
+      "roundedCorners": "Rounded Corners",
+      "cornerRadius": "Corner Radius",
+      "tabVisible": "Show %s",
+      "allowTabMoving": "Move Tabs",
+      "showSystemMessages": "System Messages",
+      "showMoneyMessages": "Money Messages",
+      "showFriendRequests": "Friend Requests",
+      "showTeleportRequests": "TPA Requests",
+      "showRealNames": "Real Names",
+      "showAnnouncements": "Team Announcements",
+      "showSkullMessages": "Head Messages (/skull)",
+      "itemPreview": "Item Preview",
+      "passTasks": "Pass Tasks",
+      "passTaskSound": "Pass Task Sound",
+      "passTaskSoundType": "Sound",
+      "showClock": "Show Clock",
+      "showTimestamps": "Show Timestamps",
+      "unreadIndicator": "Unread Indicator",
+      "advertReminder": "Advert Timer",
+      "advertMinutes": "Minutes",
+      "advertVolume": "Volume",
+      "advertSoundType": "Sound",
+      "advertSound": "Reminder Sound",
+      "save": "Save",
+      "reset": "Default",
+      "resetConfirm": "Sure?"
+    },
+    "menu": {
+      "moveLeft": "Move Left",
+      "moveRight": "Move Right",
+      "remove": "Remove"
+    },
+    "hudWidgetCategory": {
+      "opsucht_chat": {
+        "name": "OPSUCHT Chat",
+        "description": "Widgets for OPSUCHT.net"
+      }
+    },
+    "hudWidget": {
+      "opsucht_chat": {
+        "name": "OPSUCHT Chat",
+        "description": "Tabbed chat for OPSUCHT.net",
+        "sample1": "OPSUCHT » Welcome to OPSUCHT!",
+        "sample2": "FREUNDE » [drachenluck -> Mir] Hey, are you coming to cb1?",
+        "sample3": "@CLAN | (cb5) Co-Leader Johnnyboy13372 » Hello",
+        "sample4": "Player | Steve » Selling diamonds"
+      }
+    }
+  }
+}

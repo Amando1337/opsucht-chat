@@ -1,0 +1,321 @@
+{
+  "opsuchtchat": {
+    "settings": {
+      "enabled": {
+        "name": "Aktiviert"
+      },
+      "openHudEditor": {
+        "name": "HUD-Editor",
+        "text": "HUD-Editor öffnen"
+      },
+      "hudEditorKey": {
+        "name": "Taste für den HUD-Editor",
+        "description": "Öffnet den HUD-Editor im Spiel. Standard: keine Taste."
+      },
+      "header": {
+        "appearance": {
+          "name": "Größe & Darstellung"
+        },
+        "tabs": {
+          "name": "Chat-Reiter"
+        },
+        "misc": {
+          "name": "Weitere"
+        }
+      },
+      "backgroundOpacity": {
+        "name": "Hintergrund-Transparenz",
+        "description": "Deckkraft des Nachrichtenbereichs in Prozent."
+      },
+      "messageSpacing": {
+        "name": "Nachrichtenabstand"
+      },
+      "maxMessages": {
+        "name": "Max. Nachrichten pro Reiter"
+      },
+      "hideVanillaChat": {
+        "name": "Normalen Chat ausblenden",
+        "description": "Nachrichten erscheinen nur noch im Tab-Chat, solange er aktiv ist."
+      },
+      "ownChatInput": {
+        "name": "Eigene Chat-Eingabe",
+        "description": "T und / öffnen das Eingabefeld unten im Tab-Chat statt des normalen Chats."
+      },
+      "roundedCorners": {
+        "name": "Runde Ecken",
+        "description": "Rundet die Ecken von Chat, Reitern, Eingabefeld und Vorschlagsliste ab."
+      },
+      "cornerRadius": {
+        "name": "Eckenradius",
+        "description": "Wie rund die Ecken sind, in Pixeln."
+      },
+      "showClock": {
+        "name": "Uhrzeit anzeigen",
+        "description": "Zeigt die Uhrzeit rechts in der Reiterleiste."
+      },
+      "tabs": {
+        "name": "Reiter",
+        "description": "Name, Vorlage, Farbe, Filter und Sichtbarkeit jedes Reiters."
+      },
+      "allowTabMoving": {
+        "name": "Reiter verschieben",
+        "description": "Erlaubt das Verschieben von Reitern per Rechtsklick-Menü."
+      },
+      "restHidesOtherTabs": {
+        "name": "Haupt-Reiter ohne andere Reiter",
+        "description": "Reiter mit der Vorlage „Rest“ zeigen nur Nachrichten, die in keinem anderen sichtbaren Reiter landen."
+      },
+      "showSystemMessages": {
+        "name": "System-Nachrichten anzeigen",
+        "description": "Aus: Server-Meldungen „OPSUCHT » …“ werden ausgeblendet. Antworten auf deine eigenen Befehle (bis 3 Sekunden danach) und Reiter mit der Vorlage „OPSUCHT“ oder „Auktionshaus“ zeigen sie weiter."
+      },
+      "showMoneyMessages": {
+        "name": "Geld-Meldungen anzeigen",
+        "description": "An: Server-Meldungen über dein Geld (z. B. das Ergebnis von /sell, erhaltene Zahlungen) stehen immer im Haupt-Reiter, auch wenn System-Nachrichten aus sind. Aus: sie werden ausgeblendet."
+      },
+      "showFriendRequests": {
+        "name": "Freundschaftsanfragen anzeigen",
+        "description": "An: Freundschaftsanfragen stehen im Haupt-Reiter (OPSUCHT), auch wenn ein Freunde-Reiter sie zeigt. Aus: sie werden in allen Reitern ausgeblendet."
+      },
+      "showTeleportRequests": {
+        "name": "TPA-Anfragen anzeigen",
+        "description": "An: Teleport-Anfragen (/tpa, /tpahere) mit ihren Annehmen/Ablehnen-Knöpfen stehen im Haupt-Reiter (OPSUCHT), auch wenn System-Nachrichten aus sind. Aus: sie werden ausgeblendet."
+      },
+      "showRealNames": {
+        "name": "Echte Namen anzeigen",
+        "description": "Klickst du auf einen genickten Spieler (~Name), merkt sich der Chat seinen echten Namen bis zum Verlassen des Servers und zeigt ihn grau hinter dem Nick an. Es wird nie etwas automatisch gesendet."
+      },
+      "showAnnouncements": {
+        "name": "Team-Ankündigungen anzeigen",
+        "description": "An: Ankündigungen vom Team (z. B. „x──x INFO x──x“ mit Neustart-Infos) stehen ganz im OPSUCHT-Reiter, auch wenn System-Nachrichten aus sind. Aus: sie werden ausgeblendet."
+      },
+      "showSkullMessages": {
+        "name": "Kopf-Meldungen (/skull)",
+        "description": "An: Die Antwort des Servers auf dein /skull steht im OPSUCHT-Reiter, auch wenn System-Nachrichten aus sind. Schickt der Server nichts, kommt aber ein Spielerkopf ins Inventar, zeigt der Chat „Du hast den Kopf von … bekommen ✔“. Aus: Kopf-Meldungen werden ausgeblendet."
+      },
+      "itemPreview": {
+        "name": "Item-Vorschau",
+        "description": "An: Fährst du im Chat mit der Maus über ein gezeigtes Item (z. B. [Mini-Bohrer] nach „[item]“), erscheint es wie im Inventar: Bild, Name, Verzauberungen, Signatur, Werte. Aus: nur das normale Verhalten."
+      },
+      "passTasks": {
+        "name": "Pass-Aufgaben melden",
+        "description": "Ist eine Pass-Aufgabe (Leiste oben, z. B. „Spawner abbauen - 3 verbleibend“) fertig, erscheint im OPSUCHT-Reiter „Pass-Aufgabe geschafft: …“. Nur für dich sichtbar."
+      },
+      "passTaskSound": {
+        "name": "Ton bei geschaffter Pass-Aufgabe"
+      },
+      "passTaskSoundType": {
+        "name": "Ton der Pass-Aufgabe",
+        "description": "Welcher Minecraft-Ton bei einer geschafften Pass-Aufgabe abgespielt wird.",
+        "entries": {
+          "pling": "Pling",
+          "bell": "Glocke",
+          "chime": "Glockenspiel",
+          "amethyst": "Amethyst",
+          "experience": "Erfahrung",
+          "level_up": "Level-Up",
+          "village_bell": "Dorfglocke",
+          "xylophone": "Xylophon"
+        }
+      },
+      "resetTabs": {
+        "name": "Reiter zurücksetzen",
+        "text": "Auf Standard zurücksetzen"
+      },
+      "showTimestamps": {
+        "name": "Zeitstempel anzeigen"
+      },
+      "hideEmptyArrowLines": {
+        "name": "Leere »-Zeilen ausblenden",
+        "description": "OPSUCHT umrahmt Spieler-Nachrichten mit Zeilen, die nur „»“ enthalten. Diese Zeilen werden nicht angezeigt."
+      },
+      "unreadIndicator": {
+        "name": "Ungelesen-Markierung"
+      },
+      "onlyOnOpsucht": {
+        "name": "Nur auf OPSUCHT",
+        "description": "Der Tab-Chat ist nur auf opsucht.net (inkl. Subdomains) aktiv."
+      },
+      "advertReminder": {
+        "name": "Werbe-Erinnerung",
+        "description": "Erinnert dich im Reiter MSG, wenn du wieder Werbung machen kannst. Ein Klick schreibt \"/werbung \" ins Eingabefeld, gesendet wird erst mit Enter."
+      },
+      "advertReminderMinutes": {
+        "name": "Minuten bis zur Werbe-Erinnerung",
+        "description": "Nach dem Betreten von OPSUCHT und nach jedem \"/werbung\" kommt die Erinnerung nach dieser Zeit, dann immer wieder, bis du Werbung machst."
+      },
+      "advertReminderSound": {
+        "name": "Ton bei Werbe-Erinnerung"
+      },
+      "advertReminderSoundType": {
+        "name": "Ton der Werbe-Erinnerung",
+        "description": "Welcher Minecraft-Ton bei der Erinnerung abgespielt wird.",
+        "entries": {
+          "pling": "Pling",
+          "bell": "Glocke",
+          "chime": "Glockenspiel",
+          "amethyst": "Amethyst",
+          "experience": "Erfahrung",
+          "level_up": "Level-Up",
+          "village_bell": "Dorfglocke",
+          "xylophone": "Xylophon"
+        }
+      },
+      "advertReminderVolume": {
+        "name": "Lautstärke der Werbe-Erinnerung",
+        "description": "Lautstärke des Erinnerungstons in Prozent. Wirkt nur, wenn der Ton an ist."
+      },
+      "fadeOutSeconds": {
+        "name": "Ausblenden nach X Sekunden",
+        "description": "Bei geschlossenem Chat Nachrichten nach X Sekunden ausblenden. 0 = immer sichtbar."
+      },
+      "warpNames": {
+        "name": "Warp-Namen",
+        "description": "Werden nach „/warp “ zusätzlich zu den Vorschlägen des Servers angezeigt. Mehrere Namen mit Komma trennen."
+      },
+      "serverNames": {
+        "name": "Server-Namen",
+        "description": "Werden nach „/navigator “ vorgeschlagen (z. B. „/navigator Cb3“). Mehrere Namen mit Komma trennen. Gesendet wird erst, wenn du Enter drückst."
+      },
+      "debugLog": {
+        "name": "Fehlersuche-Protokoll",
+        "description": "Schreibt zur Fehlersuche ins Minecraft-Log, welche Chat-Nachrichten ankommen und welche Befehlsvorschläge Minecraft liefert."
+      },
+      "tab": {
+        "name": {
+          "name": "Name"
+        },
+        "template": {
+          "name": "Vorlage"
+        },
+        "color": {
+          "name": "Farbe"
+        },
+        "includeRegex": {
+          "name": "Enthält (Regex)",
+          "description": "Zusätzlicher Filter auf den Nachrichtentext. Mehrere Muster mit | verbinden."
+        },
+        "excludeRegex": {
+          "name": "Ausschließen (Regex)"
+        },
+        "sendPrefix": {
+          "name": "Sende-Präfix",
+          "description": "Wird beim Senden aus diesem Reiter vor die Nachricht gesetzt (nicht vor Befehle mit /), z. B. „/cc “. {last} = letzter Spieler einer Privatnachricht, z. B. „/msg {last} “."
+        },
+        "visible": {
+          "name": "Anzeigen"
+        },
+        "unnamed": "Unbenannter Reiter",
+        "newEntry": "Neuer Reiter"
+      }
+    },
+    "template": {
+      "all": "Alle",
+      "rest": "Rest (Haupt-Reiter)",
+      "system": "OPSUCHT",
+      "msg": "MSG",
+      "friends": "Freunde",
+      "clan": "Clan",
+      "auction": "Auktionshaus",
+      "player": "Spieler-Chat",
+      "custom": "Eigener"
+    },
+    "chat": {
+      "clock": "%s Uhr"
+    },
+    "passTask": {
+      "done": "Pass-Aufgabe geschafft: %s"
+    },
+    "skull": {
+      "got": "Du hast den Kopf von %s bekommen",
+      "gotOwn": "Du hast deinen eigenen Kopf bekommen"
+    },
+    "teleport": {
+      "sent": "TPA an %s gesendet"
+    },
+    "advertReminder": {
+      "message": "Du kannst wieder Werbung machen!",
+      "click": "[Klick hier]",
+      "hover": "Schreibt \"/werbung \" ins Eingabefeld"
+    },
+    "input": {
+      "placeholder": "Nachricht eingeben ...",
+      "namePlaceholder": "Spielername Nachricht ...",
+      "replyTarget": "an %s",
+      "missingName": "Bitte Spielername und Nachricht eingeben"
+    },
+    "editor": {
+      "title": "HUD-Editor",
+      "subtitle": "Passe dein HUD ganz einfach an!",
+      "section": {
+        "position": "Position",
+        "appearance": "Größe & Darstellung",
+        "tabs": "Chat-Reiter",
+        "misc": "Weitere Einstellungen",
+        "advert": "Werbung"
+      },
+      "positionX": "Chat-Position X",
+      "positionY": "Chat-Position Y",
+      "size": "Chat-Größe",
+      "opacity": "Transparenz",
+      "spacing": "Nachrichtenabstand",
+      "width": "Chat-Breite",
+      "resizeHint": "Ziehe am Rand oder an der Ecke des Chats.",
+      "height": "Chat-Höhe",
+      "cornerTopLeft": "Oben links",
+      "cornerTopRight": "Oben rechts",
+      "cornerBottomLeft": "Unten links",
+      "cornerBottomRight": "Unten rechts",
+      "chatVisible": "Chat ein-/ausblenden",
+      "fadeOut": "Chat automatisch ausblenden",
+      "fadeOutAfter": "Ausblenden nach",
+      "roundedCorners": "Runde Ecken",
+      "cornerRadius": "Eckenradius",
+      "tabVisible": "%s anzeigen",
+      "allowTabMoving": "Reiter verschieben",
+      "showSystemMessages": "System-Nachrichten",
+      "showMoneyMessages": "Geld-Meldungen",
+      "showFriendRequests": "Freundschaftsanfragen",
+      "showTeleportRequests": "TPA-Anfragen",
+      "showRealNames": "Echte Namen",
+      "showAnnouncements": "Team-Ankündigungen",
+      "showSkullMessages": "Kopf-Meldungen (/skull)",
+      "itemPreview": "Item-Vorschau",
+      "passTasks": "Pass-Aufgaben",
+      "passTaskSound": "Ton bei Pass-Aufgabe",
+      "passTaskSoundType": "Ton",
+      "showClock": "Uhrzeit anzeigen",
+      "showTimestamps": "Zeitstempel anzeigen",
+      "unreadIndicator": "Ungelesen-Markierung",
+      "advertReminder": "Werbe-Timer",
+      "advertMinutes": "Minuten",
+      "advertVolume": "Lautstärke",
+      "advertSoundType": "Ton",
+      "advertSound": "Ton bei Erinnerung",
+      "save": "Speichern",
+      "reset": "Auf Standard",
+      "resetConfirm": "Wirklich?"
+    },
+    "menu": {
+      "moveLeft": "Nach links",
+      "moveRight": "Nach rechts",
+      "remove": "Entfernen"
+    },
+    "hudWidgetCategory": {
+      "opsucht_chat": {
+        "name": "OPSUCHT Chat",
+        "description": "Widgets für OPSUCHT.net"
+      }
+    },
+    "hudWidget": {
+      "opsucht_chat": {
+        "name": "OPSUCHT Chat",
+        "description": "Chat mit Reitern für OPSUCHT.net",
+        "sample1": "OPSUCHT » Willkommen auf OPSUCHT!",
+        "sample2": "FREUNDE » [drachenluck -> Mir] Hey, kommst du auf cb1?",
+        "sample3": "@CLAN | (cb5) Co-Anführer Johnnyboy13372 » Hallo",
+        "sample4": "Spieler | Steve » Verkaufe Diamanten"
+      }
+    }
+  }
+}
