@@ -6,7 +6,7 @@ plugins {
 val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
 
 group = "de.amando"
-version = providers.environmentVariable("VERSION").getOrElse("1.1.1")
+version = providers.environmentVariable("VERSION").getOrElse("1.1.2")
 
 labyMod {
     defaultPackageName = "de.amando.opsuchtchat"
@@ -27,7 +27,7 @@ labyMod {
         displayName = "OPSUCHT Chat"
         author = "Amando"
         description = "Tab-Chat für den deutschsprachigen Minecraft-Server OPSUCHT.net / Tabbed chat for the German Minecraft server OPSUCHT.net"
-        minecraftVersion = "1.21.11<*"
+        minecraftVersion = "1.21.11<26.3"
         version = rootProject.version.toString()
     }
 }
