@@ -101,6 +101,10 @@
         "name": "Show Booster Time Left",
         "description": "On: when you open the booster menu (/booster) on OPSUCHT, the addon remembers which boosters are running and when they end, and shows them with level and time left in the widget \"OPSUCHT Booster\" (movable in LabyMod's HUD editor). Off: nothing is shown."
       },
+      "showBoostersInChat": {
+        "name": "Show Boosters in Chat",
+        "description": "On: the chat shows a line (only for you) when the addon finds a running booster in the booster menu or one runs out, and a list of the running boosters with time left shortly after joining OPSUCHT. Off: no booster lines in the chat."
+      },
       "passTasks": {
         "name": "Report Pass Tasks",
         "description": "When a pass task (bar at the top, e.g. \"Spawner abbauen - 3 verbleibend\") is done, \"Pass task done: …\" shows in the OPSUCHT tab. Only you see it."
@@ -286,6 +290,7 @@
       "showSkullMessages": "Head Messages (/skull)",
       "itemPreview": "Item Preview",
       "showBoosters": "Booster Time Left",
+      "showBoostersInChat": "Boosters in Chat",
       "passTasks": "Pass Tasks",
       "passTaskSound": "Pass Task Sound",
       "passTaskSoundType": "Sound",
@@ -317,6 +322,13 @@
       "days": "%s d %s h",
       "hours": "%s h %s min",
       "minutes": "%s min",
+      "chat": {
+        "started": "Booster active: %s (level %s) · %s left",
+        "startedBy": "Booster active: %s (level %s) · %s left · by %s",
+        "ended": "Booster ended: %s",
+        "running": "Running boosters: %s",
+        "entry": "%s (level %s, %s left)"
+      },
       "type": {
         "fly": "Fly",
         "fasterMining": "Faster Mining",

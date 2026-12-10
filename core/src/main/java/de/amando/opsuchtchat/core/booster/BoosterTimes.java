@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -129,15 +130,15 @@ public final class BoosterTimes {
   /**
    * Removes boosters that have run out.
    *
-   * @return whether one was removed
+   * @return the boosters that were removed
    */
-  public boolean removeExpired(long now) {
-    boolean removed = false;
+  public List<BoosterType> removeExpired(long now) {
+    List<BoosterType> removed = new ArrayList<>();
     for (BoosterType type : BoosterType.values()) {
       Active entry = this.active.get(type);
       if (entry != null && entry.expiresAt() <= now) {
         this.active.remove(type);
-        removed = true;
+        removed.add(type);
       }
     }
     return removed;

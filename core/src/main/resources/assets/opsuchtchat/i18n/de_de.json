@@ -101,6 +101,10 @@
         "name": "Booster-Restzeit anzeigen",
         "description": "An: Öffnest du auf OPSUCHT das Booster-Menü (/booster), merkt sich das Addon, welche Booster laufen und wann sie ablaufen, und zeigt sie mit Stufe und Restzeit im Widget „OPSUCHT Booster“ an (verschiebbar im LabyMod-HUD-Editor). Aus: keine Anzeige."
       },
+      "showBoostersInChat": {
+        "name": "Booster im Chat anzeigen",
+        "description": "An: Der Chat zeigt eine Zeile (nur für dich), wenn das Addon im Booster-Menü einen laufenden Booster findet oder einer abläuft, und kurz nach dem Betreten von OPSUCHT eine Liste der laufenden Booster mit Restzeit. Aus: keine Booster-Zeilen im Chat."
+      },
       "passTasks": {
         "name": "Pass-Aufgaben melden",
         "description": "Ist eine Pass-Aufgabe (Leiste oben, z. B. „Spawner abbauen - 3 verbleibend“) fertig, erscheint im OPSUCHT-Reiter „Pass-Aufgabe geschafft: …“. Nur für dich sichtbar."
@@ -286,6 +290,7 @@
       "showSkullMessages": "Kopf-Meldungen (/skull)",
       "itemPreview": "Item-Vorschau",
       "showBoosters": "Booster-Restzeit",
+      "showBoostersInChat": "Booster im Chat",
       "passTasks": "Pass-Aufgaben",
       "passTaskSound": "Ton bei Pass-Aufgabe",
       "passTaskSoundType": "Ton",
@@ -317,6 +322,13 @@
       "days": "%s T %s Std",
       "hours": "%s Std %s Min",
       "minutes": "%s Min",
+      "chat": {
+        "started": "Booster aktiv: %s (Stufe %s) · noch %s",
+        "startedBy": "Booster aktiv: %s (Stufe %s) · noch %s · von %s",
+        "ended": "Booster abgelaufen: %s",
+        "running": "Laufende Booster: %s",
+        "entry": "%s (Stufe %s, noch %s)"
+      },
       "type": {
         "fly": "Fly",
         "fasterMining": "Schneller abbauen",

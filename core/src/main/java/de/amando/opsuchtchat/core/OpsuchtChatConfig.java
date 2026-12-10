@@ -89,6 +89,9 @@ public class OpsuchtChatConfig extends AddonConfig {
   private final ConfigProperty<Boolean> showBoosters = new ConfigProperty<>(true);
 
   @SwitchSetting
+  private final ConfigProperty<Boolean> showBoostersInChat = new ConfigProperty<>(true);
+
+  @SwitchSetting
   private final ConfigProperty<Boolean> passTasks = new ConfigProperty<>(true);
 
   @SwitchSetting
@@ -325,6 +328,10 @@ public class OpsuchtChatConfig extends AddonConfig {
 
   public ConfigProperty<Boolean> showBoosters() {
     return this.showBoosters;
+  }
+
+  public ConfigProperty<Boolean> showBoostersInChat() {
+    return this.showBoostersInChat;
   }
 
   public ConfigProperty<String> boosterState() {
