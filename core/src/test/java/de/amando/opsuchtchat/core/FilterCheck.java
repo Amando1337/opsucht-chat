@@ -1,6 +1,8 @@
 package de.amando.opsuchtchat.core;
 
 import de.amando.opsuchtchat.core.advert.AdvertTimer;
+import de.amando.opsuchtchat.core.booster.BoosterTimes;
+import de.amando.opsuchtchat.core.booster.BoosterType;
 import de.amando.opsuchtchat.core.chat.ChatClearDetector;
 import de.amando.opsuchtchat.core.chat.ChatText;
 import de.amando.opsuchtchat.core.chat.LineFitter;
@@ -337,6 +339,9 @@ public final class FilterCheck {
         "-1 -1 -1 50000 -1 -1");
     checkValue(failures, "empty-line clears and server changes", blankClears(),
         "joined:kept midgame:cleared joined+notice:cleared late:cleared before:kept");
+    checkValue(failures, "booster times", boosterTimes(),
+        "2026-12-14T00:12 2027-01-02T10:00 266400000 4:ByteException_ 2026-12-14T00:12 true"
+            + " jobTreasure,4," + BOOSTER_END + ",ByteException_ false false");
     checkValue(failures, "real names expire",
         String.valueOf(expiredRealName()), "null");
     checkValue(failures, "teleport requests 2",
@@ -732,6 +737,46 @@ public final class FilterCheck {
     guard.serverChanged(68000L);
     out.add(dueAfter(guard, 68100L, ServerChangeGuard.CLEAR_DELAY_TICKS));
     return String.join(" ", out);
+  }
+
+  private static final java.time.ZoneId BERLIN = java.time.ZoneId.of("Europe/Berlin");
+  private static final long BOOSTER_END = java.time.LocalDateTime.of(2026, 12, 14, 0, 12)
+      .atZone(BERLIN).toInstant().toEpochMilli();
+
+  /** The booster menu's status panes: end time, remaining time, level, storing, "Nicht aktiv". */
+  private static String boosterTimes() {
+    List<String> out = new ArrayList<>();
+    long now = java.time.LocalDateTime.of(2026, 12, 10, 22, 0).atZone(BERLIN).toInstant()
+        .toEpochMilli();
+    out.add(time(BoosterTimes.parseExpiry("Läuft ab: 14.12. um 00:12 Uhr", now, BERLIN)));
+    long newYear = java.time.LocalDateTime.of(2026, 12, 31, 10, 0).atZone(BERLIN).toInstant()
+        .toEpochMilli();
+    out.add(time(BoosterTimes.parseExpiry("Läuft ab: 02.01. um 10:00 Uhr", newYear, BERLIN)));
+    out.add(String.valueOf(
+        BoosterTimes.parseRemaining("Verbleibende Zeit: 3 Tage und 2 Stunden")));
+    BoosterTimes times = new BoosterTimes();
+    times.update(BoosterType.JOB_TREASURE, List.of("Booster aktiv", "Booster aktiv", "",
+        "Aktive Stufe: 4", "", "Aktiviert von: ByteException_", "",
+        "Verbleibende Zeit: 3 Tage und 2 Stunden", "Läuft ab: 14.12. um 00:12 Uhr", "",
+        "Erhöht die Chance, beim Arbeiten", "einen Job-Schatz zu finden", "ABC-Kaufpreis: 8,13$"),
+        now, BERLIN);
+    BoosterTimes.Active active = times.get(BoosterType.JOB_TREASURE, now);
+    out.add(active == null ? "null" : active.level() + ":" + active.activatedBy());
+    out.add(active == null ? "null" : time(active.expiresAt()));
+    out.add(String.valueOf(times.anyActive(now)));
+    String stored = times.serialize();
+    out.add(stored);
+    BoosterTimes loaded = new BoosterTimes();
+    loaded.load(stored, BOOSTER_END + 1L);
+    out.add(String.valueOf(loaded.anyActive(BOOSTER_END + 1L)));
+    times.update(BoosterType.JOB_TREASURE, List.of("Nicht aktiv", "Nicht aktiv",
+        "ABC-Kaufpreis: 8,13$"), now, BERLIN);
+    out.add(String.valueOf(times.anyActive(now)));
+    return String.join(" ", out);
+  }
+
+  private static String time(long millis) {
+    return java.time.Instant.ofEpochMilli(millis).atZone(BERLIN).toLocalDateTime().toString();
   }
 
   private static String dueAfter(ServerChangeGuard guard, long now, int ticks) {

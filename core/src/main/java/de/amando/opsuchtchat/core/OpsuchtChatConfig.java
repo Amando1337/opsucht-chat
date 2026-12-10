@@ -86,6 +86,9 @@ public class OpsuchtChatConfig extends AddonConfig {
   private final ConfigProperty<Boolean> itemPreview = new ConfigProperty<>(true);
 
   @SwitchSetting
+  private final ConfigProperty<Boolean> showBoosters = new ConfigProperty<>(true);
+
+  @SwitchSetting
   private final ConfigProperty<Boolean> passTasks = new ConfigProperty<>(true);
 
   @SwitchSetting
@@ -152,6 +155,9 @@ public class OpsuchtChatConfig extends AddonConfig {
 
   // Last player of a private message, for "{last}" in send prefixes.
   private final ConfigProperty<String> lastPrivatePartner = new ConfigProperty<>("");
+
+  // Running boosters read from the booster menu (id,level,end,name;...), see BoosterTimes.
+  private final ConfigProperty<String> boosterState = new ConfigProperty<>("");
 
   // Seconds of the fade-out while it is switched off in the HUD editor (fadeOutSeconds is 0
   // then), so switching it on again brings back the last time.
@@ -315,6 +321,14 @@ public class OpsuchtChatConfig extends AddonConfig {
 
   public ConfigProperty<Boolean> itemPreview() {
     return this.itemPreview;
+  }
+
+  public ConfigProperty<Boolean> showBoosters() {
+    return this.showBoosters;
+  }
+
+  public ConfigProperty<String> boosterState() {
+    return this.boosterState;
   }
 
   public ConfigProperty<Boolean> passTasks() {

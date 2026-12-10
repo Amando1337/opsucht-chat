@@ -285,6 +285,8 @@ public class HudEditorActivity extends Activity {
         config.showSkullMessages()));
     this.rows.add(new SwitchRow(Component.translatable("opsuchtchat.editor.itemPreview"),
         config.itemPreview()));
+    this.rows.add(new SwitchRow(Component.translatable("opsuchtchat.editor.showBoosters"),
+        config.showBoosters()));
     this.rows.add(new SwitchRow(Component.translatable("opsuchtchat.editor.passTasks"),
         config.passTasks()));
     this.rows.add(new SwitchRow(Component.translatable("opsuchtchat.editor.passTaskSound"),
@@ -768,6 +770,7 @@ public class HudEditorActivity extends Activity {
     config.showAnnouncements().reset();
     config.showSkullMessages().reset();
     config.itemPreview().reset();
+    config.showBoosters().reset();
     config.passTasks().reset();
     config.passTaskSound().reset();
     config.passTaskSoundType().reset();

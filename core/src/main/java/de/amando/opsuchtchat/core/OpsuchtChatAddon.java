@@ -1,11 +1,13 @@
 package de.amando.opsuchtchat.core;
 
+import de.amando.opsuchtchat.core.booster.BoosterTimes;
 import de.amando.opsuchtchat.core.command.CommandSuggestionBridge;
 import de.amando.opsuchtchat.core.item.ItemHoverBridge;
 import de.amando.opsuchtchat.core.editor.HudEditorActivity;
 import de.amando.opsuchtchat.core.generated.DefaultReferenceStorage;
 import de.amando.opsuchtchat.core.input.ChatInputActivity;
 import de.amando.opsuchtchat.core.listener.AdvertReminderListener;
+import de.amando.opsuchtchat.core.listener.BoosterListener;
 import de.amando.opsuchtchat.core.listener.ChatListener;
 import de.amando.opsuchtchat.core.listener.InputListener;
 import de.amando.opsuchtchat.core.listener.OwnCommandListener;
@@ -14,6 +16,7 @@ import de.amando.opsuchtchat.core.listener.ScreenListener;
 import de.amando.opsuchtchat.core.listener.ServerListener;
 import de.amando.opsuchtchat.core.listener.TickListener;
 import de.amando.opsuchtchat.core.tab.TabManager;
+import de.amando.opsuchtchat.core.widget.BoosterHudWidget;
 import de.amando.opsuchtchat.core.widget.ChatHudWidget;
 import java.util.Locale;
 import net.labymod.api.addon.LabyAddon;
@@ -46,6 +49,7 @@ public class OpsuchtChatAddon extends LabyAddon<OpsuchtChatConfig> {
   private ItemHoverBridge itemHoverBridge;
   private boolean itemHoverFailed;
   private AdvertReminderListener advertReminder;
+  private BoosterTimes boosterTimes;
   private boolean commandSuggestionsFailed;
 
   private ServerData cachedServerData;
@@ -73,12 +77,17 @@ public class OpsuchtChatAddon extends LabyAddon<OpsuchtChatConfig> {
     this.chatWidget = new ChatHudWidget(this, category);
     registry.register(this.chatWidget);
 
+    this.boosterTimes = new BoosterTimes();
+    this.boosterTimes.load(this.configuration().boosterState().get(), System.currentTimeMillis());
+    registry.register(new BoosterHudWidget(this, category));
+
     this.registerListener(new ChatListener(this));
     this.registerListener(new InputListener(this));
     this.registerListener(new TickListener(this));
     this.registerListener(new ScreenListener(this));
     this.registerListener(new ServerListener(this));
     this.registerListener(new PassTaskListener(this));
+    this.registerListener(new BoosterListener(this));
     this.registerListener(new OwnCommandListener(this));
     this.advertReminder = new AdvertReminderListener(this);
     this.registerListener(this.advertReminder);
@@ -97,6 +106,11 @@ public class OpsuchtChatAddon extends LabyAddon<OpsuchtChatConfig> {
     if (this.advertReminder != null) {
       this.advertReminder.messageSent(message);
     }
+  }
+
+  /** The running boosters, read from the booster menu. */
+  public BoosterTimes boosterTimes() {
+    return this.boosterTimes;
   }
 
   public TabManager tabManager() {

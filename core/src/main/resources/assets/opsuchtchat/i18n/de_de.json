@@ -97,6 +97,10 @@
         "name": "Item-Vorschau",
         "description": "An: Fährst du im Chat mit der Maus über ein gezeigtes Item (z. B. [Mini-Bohrer] nach „[item]“), erscheint es wie im Inventar: Bild, Name, Verzauberungen, Signatur, Werte. Aus: nur das normale Verhalten."
       },
+      "showBoosters": {
+        "name": "Booster-Restzeit anzeigen",
+        "description": "An: Öffnest du auf OPSUCHT das Booster-Menü (/booster), merkt sich das Addon, welche Booster laufen und wann sie ablaufen, und zeigt sie mit Stufe und Restzeit im Widget „OPSUCHT Booster“ an (verschiebbar im LabyMod-HUD-Editor). Aus: keine Anzeige."
+      },
       "passTasks": {
         "name": "Pass-Aufgaben melden",
         "description": "Ist eine Pass-Aufgabe (Leiste oben, z. B. „Spawner abbauen - 3 verbleibend“) fertig, erscheint im OPSUCHT-Reiter „Pass-Aufgabe geschafft: …“. Nur für dich sichtbar."
@@ -281,6 +285,7 @@
       "showAnnouncements": "Team-Ankündigungen",
       "showSkullMessages": "Kopf-Meldungen (/skull)",
       "itemPreview": "Item-Vorschau",
+      "showBoosters": "Booster-Restzeit",
       "passTasks": "Pass-Aufgaben",
       "passTaskSound": "Ton bei Pass-Aufgabe",
       "passTaskSoundType": "Ton",
@@ -307,7 +312,29 @@
         "description": "Widgets für OPSUCHT.net"
       }
     },
+    "booster": {
+      "value": "Stufe %s · noch %s",
+      "days": "%s T %s Std",
+      "hours": "%s Std %s Min",
+      "minutes": "%s Min",
+      "type": {
+        "fly": "Fly",
+        "fasterMining": "Schneller abbauen",
+        "jobXp": "Job XP",
+        "jobMoney": "Job Geld",
+        "strength": "Stärke",
+        "moreHearts": "Mehr Herzen",
+        "jobMoneySpecific": "Job Geld (Spezifisch)",
+        "jobXpSpecific": "Job XP (Spezifisch)",
+        "jobTreasure": "Job Schatz Chance",
+        "keepInventory": "Inventar behalten"
+      }
+    },
     "hudWidget": {
+      "opsucht_booster": {
+        "name": "OPSUCHT Booster",
+        "description": "Laufende Booster mit Stufe und Restzeit (aus dem Booster-Menü /booster)"
+      },
       "opsucht_chat": {
         "name": "OPSUCHT Chat",
         "description": "Chat mit Reitern für OPSUCHT.net",
