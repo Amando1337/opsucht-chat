@@ -105,6 +105,10 @@
         "name": "Show Boosters in Chat",
         "description": "On: the chat shows a line (only for you) when the addon finds a running booster in the booster menu or one runs out, and a list of the running boosters with time left shortly after joining OPSUCHT. Off: no booster lines in the chat."
       },
+      "teleportButtons": {
+        "name": "TPA Accept/Deny Buttons",
+        "description": "On: the line \"Klicke, um die Anfrage von Name anzunehmen\" becomes \"Request from Name: [Accept] [Deny]\". Only the green button accepts, the red one denies; a click on the rest of the line does nothing. Off: the line as the server sends it."
+      },
       "passTasks": {
         "name": "Report Pass Tasks",
         "description": "When a pass task (bar at the top, e.g. \"Spawner abbauen - 3 verbleibend\") is done, \"Pass task done: …\" shows in the OPSUCHT tab. Only you see it."
@@ -239,7 +243,12 @@
       "gotOwn": "You got your own head"
     },
     "teleport": {
-      "sent": "TPA sent to %s"
+      "sent": "TPA sent to %s",
+      "requestFrom": "Request from",
+      "accept": "Accept",
+      "deny": "Deny",
+      "acceptHover": "Accept the teleport request from %s",
+      "denyHover": "Deny the teleport request from %s"
     },
     "advertReminder": {
       "message": "You can advertise again!",
@@ -291,6 +300,7 @@
       "itemPreview": "Item Preview",
       "showBoosters": "Booster Time Left",
       "showBoostersInChat": "Boosters in Chat",
+      "teleportButtons": "TPA Buttons",
       "passTasks": "Pass Tasks",
       "passTaskSound": "Pass Task Sound",
       "passTaskSoundType": "Sound",

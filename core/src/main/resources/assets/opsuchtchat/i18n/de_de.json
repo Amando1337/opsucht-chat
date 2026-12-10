@@ -105,6 +105,10 @@
         "name": "Booster im Chat anzeigen",
         "description": "An: Der Chat zeigt eine Zeile (nur für dich), wenn das Addon im Booster-Menü einen laufenden Booster findet oder einer abläuft, und kurz nach dem Betreten von OPSUCHT eine Liste der laufenden Booster mit Restzeit. Aus: keine Booster-Zeilen im Chat."
       },
+      "teleportButtons": {
+        "name": "TPA-Knöpfe Annehmen/Ablehnen",
+        "description": "An: Aus der Zeile „Klicke, um die Anfrage von Name anzunehmen“ wird „Anfrage von Name: [Annehmen] [Ablehnen]“. Nur der grüne Knopf nimmt an, der rote lehnt ab; ein Klick auf den Rest der Zeile tut nichts. Aus: die Zeile wie vom Server."
+      },
       "passTasks": {
         "name": "Pass-Aufgaben melden",
         "description": "Ist eine Pass-Aufgabe (Leiste oben, z. B. „Spawner abbauen - 3 verbleibend“) fertig, erscheint im OPSUCHT-Reiter „Pass-Aufgabe geschafft: …“. Nur für dich sichtbar."
@@ -239,7 +243,12 @@
       "gotOwn": "Du hast deinen eigenen Kopf bekommen"
     },
     "teleport": {
-      "sent": "TPA an %s gesendet"
+      "sent": "TPA an %s gesendet",
+      "requestFrom": "Anfrage von",
+      "accept": "Annehmen",
+      "deny": "Ablehnen",
+      "acceptHover": "Teleport-Anfrage von %s annehmen",
+      "denyHover": "Teleport-Anfrage von %s ablehnen"
     },
     "advertReminder": {
       "message": "Du kannst wieder Werbung machen!",
@@ -291,6 +300,7 @@
       "itemPreview": "Item-Vorschau",
       "showBoosters": "Booster-Restzeit",
       "showBoostersInChat": "Booster im Chat",
+      "teleportButtons": "TPA-Knöpfe",
       "passTasks": "Pass-Aufgaben",
       "passTaskSound": "Ton bei Pass-Aufgabe",
       "passTaskSoundType": "Ton",

@@ -6,6 +6,7 @@ import de.amando.opsuchtchat.core.chat.ChatComponents;
 import de.amando.opsuchtchat.core.chat.ChatEntry;
 import de.amando.opsuchtchat.core.chat.ChatText;
 import de.amando.opsuchtchat.core.chat.ServerChangeGuard;
+import de.amando.opsuchtchat.core.chat.TeleportButtons;
 import java.util.Objects;
 import java.util.UUID;
 import net.labymod.api.client.chat.ChatMessage;
@@ -307,6 +308,16 @@ public class ChatListener {
         // better the whole message with its frame lines than a cut one that misses text.
         component = untrimmed;
         plainText = untrimmedText;
+      }
+    }
+
+    if (this.addon.configuration().teleportButtons().get()) {
+      // "Klicke, um die Anfrage von Name anzunehmen": [Annehmen] and [Ablehnen] instead of a line
+      // that accepts wherever it is clicked.
+      Component buttons = TeleportButtons.rebuild(component, plainText);
+      if (buttons != null) {
+        component = buttons;
+        plainText = PlainTextComponentSerializer.plainText().serialize(buttons);
       }
     }
 

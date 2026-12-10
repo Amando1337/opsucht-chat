@@ -3,6 +3,7 @@ package de.amando.opsuchtchat.core;
 import de.amando.opsuchtchat.core.advert.AdvertTimer;
 import de.amando.opsuchtchat.core.booster.BoosterTimes;
 import de.amando.opsuchtchat.core.booster.BoosterType;
+import de.amando.opsuchtchat.core.chat.TeleportButtons;
 import de.amando.opsuchtchat.core.chat.ChatClearDetector;
 import de.amando.opsuchtchat.core.chat.ChatText;
 import de.amando.opsuchtchat.core.chat.LineFitter;
@@ -342,6 +343,15 @@ public final class FilterCheck {
     checkValue(failures, "booster times", boosterTimes(),
         "2026-12-14T00:12 2027-01-02T10:00 266400000 4:ByteException_ 2026-12-14T00:12 true"
             + " jobTreasure,4," + BOOSTER_END + ",ByteException_ false false");
+    checkValue(failures, "teleport buttons", String.join(" | ",
+        String.valueOf(TeleportButtons.requester(
+            "OPSUCHT » Klicke, um die Anfrage von Pumapfote123 anzunehmen")),
+        String.valueOf(TeleportButtons.requester("OPSUCHT » Pumapfote123 möchte sich zu dir"
+            + " teleportieren!")),
+        TeleportButtons.denyCommand("/tpaccept Pumapfote123", "Pumapfote123"),
+        TeleportButtons.denyCommand("/tpa accept Pumapfote123", "Pumapfote123"),
+        TeleportButtons.denyCommand("/tpyes", "Pumapfote123")),
+        "Pumapfote123 | null | /tpdeny Pumapfote123 | /tpa deny Pumapfote123 | /tpdeny Pumapfote123");
     checkValue(failures, "real names expire",
         String.valueOf(expiredRealName()), "null");
     checkValue(failures, "teleport requests 2",
