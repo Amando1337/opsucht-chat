@@ -110,11 +110,26 @@ public class ChatListener {
   @Subscribe(Priority.LATEST)
   public void onChatClear(ChatClearEvent event) {
     if (!event.isCancelled()) {
-      // Carried out a moment later, unless a server change caused it (see ServerChangeGuard).
-      this.serverChangeGuard.clearRequested(System.currentTimeMillis());
-      if (this.addon.configuration().debugLog().get()) {
-        this.addon.logger().info("Game chat clear requested");
-      }
+      this.requestClear(System.currentTimeMillis(), "the game");
+    }
+  }
+
+  /**
+   * Carried out a moment later, unless a server change comes with it (see ServerChangeGuard).
+   */
+  private void requestClear(long time, String source) {
+    this.serverChangeGuard.clearRequested(time);
+    this.debug("Chat clear requested by " + source);
+  }
+
+  private void serverChanged(String what) {
+    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.debug("Server change: " + what);
+  }
+
+  private void debug(String text) {
+    if (this.addon.configuration().debugLog().get()) {
+      this.addon.logger().info(text);
     }
   }
 
@@ -123,12 +138,16 @@ public class ChatListener {
     if (event.phase() != Phase.POST) {
       return;
     }
+    this.serverChangeGuard.tick();
+    if (!this.serverChangeGuard.clearPending()) {
+      return;
+    }
     long clearUpTo = this.serverChangeGuard.dueClear(System.currentTimeMillis());
     if (clearUpTo > 0L) {
       this.addon.tabManager().clearMessagesUpTo(clearUpTo);
-      if (this.addon.configuration().debugLog().get()) {
-        this.addon.logger().info("Game chat clear carried out (no server change near it)");
-      }
+      this.debug("Chat clear carried out (no server change near it)");
+    } else if (!this.serverChangeGuard.clearPending()) {
+      this.debug("Chat clear skipped (server change)");
     }
   }
 
@@ -137,39 +156,39 @@ public class ChatListener {
 
   @Subscribe
   public void onServerJoin(ServerJoinEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("ServerJoin");
   }
 
   @Subscribe
   public void onServerSwitch(ServerSwitchEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("ServerSwitch");
   }
 
   @Subscribe
   public void onSubServerSwitch(SubServerSwitchEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("SubServerSwitch");
   }
 
   @Subscribe
   public void onDisconnect(ServerDisconnectEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("Disconnect");
   }
 
   @Subscribe
   public void onWorldEnter(WorldEnterEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("WorldEnter");
   }
 
   // A server's resource pack (e.g. on the Farmwelt) freezes the game for a while; the chat clear
   // and empty lines of the server change can come only after it.
   @Subscribe
   public void onResourceReload(ResourceReloadEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("ResourceReload");
   }
 
   @Subscribe
   public void onWorldLeave(WorldLeaveEvent event) {
-    this.serverChangeGuard.serverChanged(System.currentTimeMillis());
+    this.serverChanged("WorldLeave");
   }
 
   /**
@@ -219,22 +238,25 @@ public class ChatListener {
 
     // A team member cleared the chat (many empty lines and/or a notice): forget everything before.
     // Empty lines are never stored.
-    // Empty lines on joining a server are no clear; a notice like "Der Chat wurde geleert" is.
+    // A notice like "Der Chat wurde geleert" clears at once. Empty lines only clear a moment
+    // later if no server change comes with them (servers send them around joining, see
+    // ServerChangeGuard).
     long now = System.currentTimeMillis();
-    boolean joining = this.serverChangeGuard.ignoresClear(now, plainText);
     switch (this.clearDetector.check(plainText, now)) {
       case DROP -> {
         return;
       }
       case CLEAR_AND_DROP -> {
-        if (!joining) {
-          this.clearMessages();
-        }
+        this.requestClear(now, "empty lines");
         return;
       }
       case CLEAR_AND_KEEP -> {
-        if (!joining) {
+        if (ChatText.isClearNotice(plainText)) {
           this.clearMessages();
+          this.debug("Chat cleared by a notice");
+        } else {
+          // Clears up to just before this message, which stays.
+          this.requestClear(now - 1L, "empty lines");
         }
       }
       default -> {

@@ -334,9 +334,9 @@ public final class FilterCheck {
             + " " + SystemMessages.isAnnouncementFrame("INFO\nDer Server startet neu"),
         "true true true true false false false false");
     checkValue(failures, "server change keeps the chat", serverChangeGuard(),
-        "-1 -1 -1 50000 true false");
+        "-1 -1 -1 50000 -1 -1");
     checkValue(failures, "empty-line clears and server changes", blankClears(),
-        "joined:kept midgame:cleared joined+notice:cleared late:cleared");
+        "joined:kept midgame:cleared joined+notice:cleared late:cleared before:kept");
     checkValue(failures, "real names expire",
         String.valueOf(expiredRealName()), "null");
     checkValue(failures, "teleport requests 2",
@@ -706,31 +706,44 @@ public final class FilterCheck {
   }
 
   /**
-   * A clear of the game right before or after a server change is skipped, one without a change
-   * is carried out after the delay.
+   * A clear right before or after a server change is skipped, one without a change is carried
+   * out after the delay. The delay also counts game ticks, so a frozen game does not end it.
    */
   private static String serverChangeGuard() {
     ServerChangeGuard guard = new ServerChangeGuard();
     List<String> out = new ArrayList<>();
     // Clear at 10000, server change at 10500 (reconnect): skipped.
     guard.clearRequested(10000L);
-    out.add(String.valueOf(guard.dueClear(10100L)));
+    out.add(dueAfter(guard, 10100L, 2));
     guard.serverChanged(10500L);
-    out.add(String.valueOf(guard.dueClear(10100L + ServerChangeGuard.CLEAR_DELAY_MILLIS)));
+    out.add(dueAfter(guard, 10100L + ServerChangeGuard.CLEAR_DELAY_MILLIS,
+        ServerChangeGuard.CLEAR_DELAY_TICKS));
     // Server change first, clear after it: skipped too.
     guard.clearRequested(15000L);
-    out.add(String.valueOf(guard.dueClear(15100L + ServerChangeGuard.CLEAR_DELAY_MILLIS)));
+    out.add(dueAfter(guard, 15100L + ServerChangeGuard.CLEAR_DELAY_MILLIS,
+        ServerChangeGuard.CLEAR_DELAY_TICKS));
     // A clear long after the change (F3+D, a command): carried out.
     guard.clearRequested(50000L);
-    out.add(String.valueOf(guard.dueClear(50100L + ServerChangeGuard.CLEAR_DELAY_MILLIS)));
-    out.add(String.valueOf(guard.nearServerChange(14000L)));
-    out.add(String.valueOf(guard.nearServerChange(40000L)));
+    out.add(dueAfter(guard, 50100L + ServerChangeGuard.CLEAR_DELAY_MILLIS,
+        ServerChangeGuard.CLEAR_DELAY_TICKS));
+    // Clear at 60000, then the game freezes for 8 s (no ticks) and reports the change after it.
+    guard.clearRequested(60000L);
+    out.add(dueAfter(guard, 68000L, 0));
+    guard.serverChanged(68000L);
+    out.add(dueAfter(guard, 68100L, ServerChangeGuard.CLEAR_DELAY_TICKS));
     return String.join(" ", out);
   }
 
+  private static String dueAfter(ServerChangeGuard guard, long now, int ticks) {
+    for (int i = 0; i < ticks; i++) {
+      guard.tick();
+    }
+    return String.valueOf(guard.dueClear(now));
+  }
+
   /**
-   * The same decision as the chat listener: 25 empty lines clear the chat, except within a few
-   * seconds after joining a server; a clear notice always clears.
+   * The same decision as the chat listener: 25 empty lines clear the chat a moment later, except
+   * around joining a server (before or after it); a clear notice always clears at once.
    */
   private static String blankClears() {
     List<String> out = new ArrayList<>();
@@ -738,27 +751,49 @@ public final class FilterCheck {
     out.add("midgame:" + blankRun(1000L, 60000L, "Hallo"));
     out.add("joined+notice:" + blankRun(1000L, 1500L, "Der Chat wurde von Mod geleert"));
     out.add("late:" + blankRun(1000L, 1000L + ServerChangeGuard.WINDOW_MILLIS + 1000L, "Hi"));
+    out.add("before:" + blankRun(3000L, 1000L, "Willkommen auf Farmwelt 3"));
     return String.join(" ", out);
   }
 
-  /** Server change at {@code joinedAt}, 25 empty lines from {@code at}, then {@code text}. */
+  /**
+   * Server change at {@code joinedAt}, 25 empty lines from {@code at}, then {@code text}; then
+   * the game runs on until any waiting clear is due.
+   */
   private static String blankRun(long joinedAt, long at, String text) {
     ServerChangeGuard guard = new ServerChangeGuard();
-    guard.serverChanged(joinedAt);
     ChatClearDetector detector = new ChatClearDetector();
     boolean cleared = false;
+    boolean joined = false;
     for (int i = 0; i <= 25; i++) {
       String line = i < 25 ? " " : text;
       long now = at + i;
+      if (!joined && now >= joinedAt) {
+        guard.serverChanged(joinedAt);
+        joined = true;
+      }
       ChatClearDetector.Result result = detector.check(line, now);
       boolean clear = result == ChatClearDetector.Result.CLEAR_AND_DROP
           || result == ChatClearDetector.Result.CLEAR_AND_KEEP;
-      if (clear && !guard.ignoresClear(now, line)) {
+      if (clear && ChatText.isClearNotice(line)) {
+        cleared = true;
+      } else if (clear) {
+        guard.clearRequested(now);
+      }
+    }
+    long end = at + 25 + ServerChangeGuard.CLEAR_DELAY_MILLIS;
+    for (long now = at + 50; now <= end + 50; now += 50L) {
+      if (!joined && now >= joinedAt) {
+        guard.serverChanged(joinedAt);
+        joined = true;
+      }
+      guard.tick();
+      if (guard.dueClear(now) > 0L) {
         cleared = true;
       }
     }
     return cleared ? "cleared" : "kept";
   }
+
 
   private static PassTasks.Bar bar(String id, String text, float progress) {
     return new PassTasks.Bar(id, text, progress);
