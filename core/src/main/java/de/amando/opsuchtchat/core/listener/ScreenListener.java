@@ -15,7 +15,8 @@ import net.labymod.api.event.client.input.KeyEvent.State;
 
 /**
  * Opens the addon's own chat input instead of the Minecraft chat input while the tab chat is
- * active. The "in bed" chat screen is left alone because it has the "Leave bed" button.
+ * active and its widget is switched on. The "in bed" chat screen is left alone because it has the
+ * "Leave bed" button.
  *
  * <p>Minecraft opens the chat input with "/" already typed when the command key was pressed. The
  * event does not say which key opened it, so the last key press is remembered and compared with
@@ -65,7 +66,7 @@ public class ScreenListener {
       this.addon.tabManager().messageSent();
       return;
     }
-    if (!this.addon.isActive()
+    if (!this.addon.replacesNormalChat()
         || !this.addon.configuration().ownChatInput().get()
         || this.addon.isChatInputFailed()
         || !NamedScreen.CHAT_INPUT.isScreen(screen)) {

@@ -36,7 +36,8 @@ public class TickListener {
    * stay as they are.
    */
   private void clearLabyModUnread() {
-    if (!this.addon.isActive() || !this.addon.configuration().hideVanillaChat().get()) {
+    if (!this.addon.replacesNormalChat()
+        || !this.addon.configuration().hideVanillaChat().get()) {
       return;
     }
     AdvancedChatController controller = Laby.references().advancedChatController();

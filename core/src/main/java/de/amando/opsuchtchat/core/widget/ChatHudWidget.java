@@ -204,6 +204,13 @@ public class ChatHudWidget extends ResizeableHudWidget<ChatHudWidget.ChatWidgetC
     }
   }
 
+  /** Switched on from the start: LabyMod leaves new widgets off, which would show no chat. */
+  @Override
+  public void initializePreConfigured(ChatWidgetConfig config) {
+    super.initializePreConfigured(config);
+    config.setEnabled(true);
+  }
+
   @Override
   public boolean isVisibleInGame() {
     return this.addon.isActive();

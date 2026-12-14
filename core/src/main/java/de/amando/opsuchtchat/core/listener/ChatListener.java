@@ -95,13 +95,14 @@ public class ChatListener {
 
   @Subscribe(Priority.LATEST)
   public void onChatTabMessage(AdvancedChatTabMessageEvent event) {
-    if (this.addon.isActive() && this.hidesNormalChat()) {
+    if (this.hidesNormalChat()) {
       event.setCancelled(true);
     }
   }
 
   private boolean hidesNormalChat() {
-    return this.addon.configuration().hideVanillaChat().get();
+    return this.addon.replacesNormalChat()
+        && this.addon.configuration().hideVanillaChat().get();
   }
 
   /**

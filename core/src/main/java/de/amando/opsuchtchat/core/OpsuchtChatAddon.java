@@ -302,6 +302,20 @@ public class OpsuchtChatAddon extends LabyAddon<OpsuchtChatConfig> {
   }
 
   /**
+   * Whether the tab chat takes the place of the normal chat and its input: the addon is active and
+   * the chat widget is switched on. Without the widget nothing would draw the messages and the
+   * input line, so the normal chat stays then.
+   *
+   * @return whether the normal chat may be hidden and its input replaced
+   */
+  public boolean replacesNormalChat() {
+    return this.isActive()
+        && this.chatWidget != null
+        && this.chatWidget.getConfig() != null
+        && this.chatWidget.isEnabled();
+  }
+
+  /**
    * Whether the player is connected to opsucht.net or one of its subdomains.
    */
   public boolean isOnOpsucht() {
