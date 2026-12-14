@@ -11,7 +11,7 @@ LabyMod-4-Addon mit einem Chat mit Reitern für den deutschsprachigen Minecraft-
 nur auf `opsucht.net` und dessen Subdomains aktiv, auf allen anderen Servern bleibt der normale
 Chat unverändert.
 
-**Unterstützte Minecraft-Versionen:** 1.21.11, 26.1, 26.1.1, 26.1.2 und 26.3.
+**Unterstützte Minecraft-Versionen:** 1.21.11, 26.1, 26.1.1, 26.1.2, 26.3 und 26.4.
 
 ### Was das Addon macht
 
@@ -73,7 +73,7 @@ LabyMod 4 addon with a tabbed chat for the German Minecraft server **OPSUCHT.net
 **meant for OPSUCHT.net only**: by default the tabbed chat is active only on `opsucht.net` and its
 subdomains; on every other server the normal chat stays untouched.
 
-**Supported Minecraft versions:** 1.21.11, 26.1, 26.1.1, 26.1.2 and 26.3.
+**Supported Minecraft versions:** 1.21.11, 26.1, 26.1.1, 26.1.2, 26.3 and 26.4.
 
 ### What the addon does
 
